@@ -1,0 +1,104 @@
+Digital Logic QuizNext Question
+BY: ALI ADNAN
+    const questions = [
+      {
+        q: "What is the result of adding 1011 and 0101 in binary?",
+        options: ["10000", "1110", "1100", "10101"],
+        answer: 1
+      },
+      {
+        q: "Which base is used in the octal number system?",
+        options: ["2", "8", "10", "16"],
+        answer: 1
+      },
+      {
+        q: "What is the hexadecimal equivalent of binary 1111?",
+        options: ["E", "F", "15", "D"],
+        answer: 1
+      },
+      {
+        q: "In Gray code, successive values differ by how many bits?",
+        options: ["Two bits", "Three bits", "One bit", "Four bits"],
+        answer: 2
+      },
+      {
+        q: "What is the 1’s complement of binary number 101010?",
+        options: ["010101", "101011", "010110", "110101"],
+        answer: 0
+      },
+      {
+        q: "Which logic gate outputs 1 only when all inputs are 1?",
+        options: ["OR", "NAND", "AND", "XOR"],
+        answer: 2
+      },
+      {
+        q: "Boolean expression A + A equals?",
+        options: ["0", "A", "1", "A'"],
+        answer: 1
+      },
+      {
+        q: "According to De Morgan’s theorem, (A + B)' equals?",
+        options: ["A' + B'", "A · B", "A' · B'", "(A · B)'"],
+        answer: 2
+      },
+      {
+        q: "Which gate can be used to implement any logic circuit?",
+        options: ["AND", "OR", "XOR", "NAND"],
+        answer: 3
+      }
+    ];
+
+
+    let current = 0;
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+
+
+    function loadQuestion() {
+      nextBtn.style.display = "none";
+      optionsEl.innerHTML = "";
+      const q = questions[current];
+      questionEl.textContent = q.q;
+
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(btn, index);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+
+    function selectAnswer(button, index) {
+      const q = questions[current];
+      const buttons = optionsEl.querySelectorAll("button");
+
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add("correct");
+        if (i === index && i !== q.answer) btn.classList.add("wrong");
+      });
+
+
+      nextBtn.style.display = "block";
+    }
+
+
+    nextBtn.onclick = () => {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = "Quiz Finished 🎉";
+        optionsEl.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    };
+
+
+    loadQuestion();
+
+
